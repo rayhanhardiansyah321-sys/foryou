@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CSS Flowers — Bunga dari HTML & CSS</title>
+  <style>
+    :root{
+      --bg: linear-gradient(180deg,#b3e5ff 0%, #f7f9ff 60%);
+      --grass: #6bbf59;
+      --stem: #2f7a3e;
+      --petal1: #ff7aa2;
+      --petal2: #ffd26b;
+      --petal3: #9ad3ff;
+      --center: #ffde59;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:40px}
+
+    .garden{
+      width:100%;max-width:1100px;min-height:600px;background:transparent;position:relative;
+    }
+
+    /* Grass base */
+    .grass{
+      position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(180deg,var(--grass),#3f8a3f);border-top-left-radius:50% 20%;border-top-right-radius:50% 20%;box-shadow:0 -6px 30px rgba(0,0,0,0.08) inset;
+    }
+
+    /* Flower container positioning */
+    .flower{
+      position:absolute;bottom:120px;transform-origin:bottom center;animation:sway 4s ease-in-out infinite;
+      display:flex;flex-direction:column;align-items:center;gap:8px;
+    }
+
+    /* Different sizes and delays */
+    .flower.f1{left:12%;--scale:.9;animation-duration:5s}
+    .flower.f2{left:28%;--scale:1;animation-duration:4.4s}
+    .flower.f3{left:48%;--scale:1.1;animation-duration:4.8s}
+    .flower.f4{left:68%;--scale:.95;animation-duration:5.2s}
+    .flower.f5{left:84%;--scale:1;animation-duration:4.6s}
+    .flower{transform:scale(var(--scale))}
+
+    @keyframes sway{
+      0%{transform:translateY(0) rotate(-2deg) scale(var(--scale))}
+      50%{transform:translateY(-6px) rotate(3deg) scale(calc(var(--scale) * 1.01))}
+      100%{transform:translateY(0) rotate(-2deg) scale(var(--scale))}
+    }
+
+    /* Stem */
+    .stem{width:8px;height:200px;background:linear-gradient(180deg,var(--stem),#1f5a2b);border-radius:10px;position:relative;box-shadow:0 6px 8px rgba(0,0,0,0.08);}
+
+    /* Leaf */
+    .leaf{
+      position:absolute;left:-46px;bottom:40px;width:90px;height:40px;border-radius:40px 10px 40px 10px/40px 10px 40px 10px;transform:rotate(-25deg);background:linear-gradient(90deg,#71bf6a,#2f7a45);box-shadow:0 4px 6px rgba(0,0,0,0.12);
+    }
+    .leaf:after{content:'';position:absolute;left:18px;top:6px;width:2px;height:26px;background:rgba(255,255,255,0.08);transform:rotate(-10deg)}
+
+    /* Flower head built from petals */
+    .head{
+      width:120px;height:120px;position:relative;display:grid;place-items:center;
+    }
+
+    .petal{
+      position:absolute;width:54px;height:78px;border-radius:60% 60% 40% 40%/70% 70% 30% 30%;transform-origin:bottom center;box-shadow:0 6px 14px rgba(0,0,0,0.12);
+    }
+
+    /* Petal arrangement for three styles */
+    .style1 .petal{background:var(--petal1)}
+    .style2 .petal{background:var(--petal2)}
+    .style3 .petal{background:var(--petal3)}
+
+    .petal.p1{transform:translateY(-10px) rotate(0deg) scaleY(1.02)}
+    .petal.p2{transform:translateY(-10px) rotate(45deg)}
+    .petal.p3{transform:translateY(-10px) rotate(90deg)}
+    .petal.p4{transform:translateY(-10px) rotate(135deg)}
+    .petal.p5{transform:translateY(-10px) rotate(180deg)}
+    .petal.p6{transform:translateY(-10px) rotate(225deg)}
+    .petal.p7{transform:translateY(-10px) rotate(270deg)}
+    .petal.p8{transform:translateY(-10px) rotate(315deg)}
+
+    /* slight gradient and inner shine */
+    .petal:before{content:'';position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 24px);border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,0.25),rgba(255,255,255,0));opacity:0.6}
+
+    /* Flower center */
+    .center{
+      width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff7b6 0%,var(--center) 35%, #f2c800 100%);box-shadow:0 4px 12px rgba(0,0,0,0.18);display:grid;place-items:center;font-weight:700;color:#6b3b00;}
+
+    .center.small{width:32px;height:32px}
+
+    /* Additional tiny flowers using :before trick */
+    .tiny{
+      position:absolute;bottom:60px;left:6px;transform:scale(.5);opacity:0.95
+    }
+
+    /* Decorative sun */
+    .sun{position:absolute;right:40px;top:40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c2, #ffd64d);box-shadow:0 10px 40px rgba(255,200,60,0.25)}
+
+    /* Responsive tweaks */
+    @media (max-width:700px){
+      .garden{min-height:560px}
+      .head{width:86px;height:86px}
+      .center{width:34px;height:34px}
+      .stem{height:160px}
+      .grass{height:180px}
+    }
+  </style>
+</head>
+<body>
+  <div class="garden" role="img" aria-label="Kebun bunga bergaya CSS">
+
+    <div class="sun" aria-hidden="true"></div>
+
+    <div class="flower f1 style1" style="bottom:110px">
+      <div class="head">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="petal p7"></div>
+        <div class="petal p8"></div>
+        <div class="center">☺</div>
+      </div>
+      <div class="stem"><div class="leaf"></div></div>
+    </div>
+
+    <div class="flower f2 style2" style="bottom:100px">
+      <div class="head">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="petal p7"></div>
+        <div class="petal p8"></div>
+        <div class="center small">☼</div>
+      </div>
+      <div class="stem"><div class="leaf" style="left:38px;transform:rotate(20deg)"></div></div>
+    </div>
+
+    <div class="flower f3 style3" style="bottom:120px">
+      <div class="head">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="petal p7"></div>
+        <div class="petal p8"></div>
+        <div class="center">✿</div>
+      </div>
+      <div class="stem"><div class="leaf" style="left:-36px;bottom:68px"></div></div>
+    </div>
+
+    <div class="flower f4 style1" style="bottom:90px">
+      <div class="head">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="petal p7"></div>
+        <div class="petal p8"></div>
+        <div class="center small">●</div>
+      </div>
+      <div class="stem"><div class="leaf" style="left:-48px;bottom:40px"></div></div>
+    </div>
+
+    <div class="flower f5 style2" style="bottom:105px">
+      <div class="head">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="petal p7"></div>
+        <div class="petal p8"></div>
+        <div class="center">❀</div>
+      </div>
+      <div class="stem"><div class="leaf" style="left:-36px;bottom:60px"></div></div>
+    </div>
+
+    <div class="grass" aria-hidden="true"></div>
+  </div>
+</body>
+</html>
